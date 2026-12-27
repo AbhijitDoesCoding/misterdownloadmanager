@@ -2774,6 +2774,7 @@ function meansNothing(name) {
 // vowel (base64). Words carry vowels, so a long name run together (`MicrosoftEdgeEnterpriseX64`)
 // stays a name. The engine's `naming::looks_hashed` is the same test.
 function looksHashed(stem) {
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(stem)) return true;
   if (!(stem.length >= 24 && /^[A-Za-z0-9=_-]+$/.test(stem) && (stem.match(/[-_]/g) || []).length <= 2)) return false;
   const core = stem.replace(/[^A-Za-z0-9]/g, "");
   if (/^[0-9A-Fa-f]+$/.test(core)) return true;
